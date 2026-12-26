@@ -13,13 +13,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="nav" aria-label="Main">
-  <a href="#home" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
-  <a href="#builds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Builds</a>
-  <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Projects</a>
-  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 4z"/></svg>Contact</a>
-</nav>
-
 <main>
   <section id="home" class="hero">
     <div class="portrait">
@@ -44,6 +37,10 @@
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>I also design 3D models</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span class="chips"><code>Flutter</code> <code>Kotlin</code> <code>Python</code> <code>JavaScript</code> <code>TypeScript</code> <code>C++</code></span></li>
     </ul>
+    <a class="activity" href="https://github.com/ChoiceZero">
+      <span class="graph" aria-hidden="true" data-levels="00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001100100000001000000100001000001021001101110010100111121000100111111110000010000000001001000000000000000000000000000000000001000000000000000000014422024331431121101210232224344022"></span>
+      <span><b>610</b> contributions on GitHub in the last year</span>
+    </a>
   </section>
 
   <section id="builds">
@@ -57,6 +54,7 @@
       <li data-repo="pings"><a href="https://github.com/ChoiceZero/pings/releases"><span class="tile"><img src="assets/icons/pings.svg" alt=""></span><b>Pings</b><code>v0.0.0-pre.1</code><time datetime="2026-12-16T23:18:26Z">Dec 16, 2026</time></a></li>
       <li data-repo="mtz-applier"><a href="https://github.com/ChoiceZero/mtz-applier/releases"><span class="tile">MTZ</span><b>MTZ Applier</b><code>v1.0.0</code><time datetime="2026-12-12T20:56:06Z">Dec 12, 2026</time></a></li>
       <li data-repo="rest-ui"><a href="https://github.com/ChoiceZero/rest-ui/releases"><span class="tile"><img src="assets/icons/rest-ui.svg" alt=""></span><b>Rest UI</b><code>v1.1.0-beta.6</code><time datetime="2026-12-06T19:55:23Z">Dec 6, 2026</time></a></li>
+      <li data-repo="matrerialize"><a href="https://github.com/ChoiceZero/matrerialize/releases"><span class="tile"><img src="assets/icons/materialize.svg" alt=""></span><b>Materialize</b><code>v0.0.1-beta.5</code><time datetime="2026-12-03T21:18:25Z">Dec 3, 2026</time></a></li>
     </ul>
   </section>
 
@@ -115,7 +113,7 @@
 
 <script>
 // The dates in the HTML are the fallback when GitHub can't be reached.
-// shortcut: 8 unauthenticated API calls per visit (60/hour per IP), bake releases in at deploy time if visitors hit that.
+// shortcut: 9 unauthenticated API calls per visit (60/hour per IP), bake releases in at deploy time if visitors hit that.
 const list = document.querySelector('.builds');
 const when = row => row.querySelector('time').dateTime;
 Promise.allSettled([...list.children].map(async row => {
@@ -128,18 +126,24 @@ Promise.allSettled([...list.children].map(async row => {
   time.textContent = new Date(release.published_at).toLocaleDateString('en-US', { dateStyle: 'medium' });
 })).then(() => {
   list.append(...[...list.children].sort((a, b) => when(b).localeCompare(when(a))));
-  list.scrollLeft = 0; // Scroll snapping would keep the old first card in view.
 });
 
-// Highlight the nav link of the section in the middle of the screen.
-const seen = new IntersectionObserver(entries => {
-  for (const { isIntersecting, target } of entries) {
-    if (!isIntersecting) continue;
-    document.querySelector('.nav [aria-current]').removeAttribute('aria-current');
-    document.querySelector(`.nav [href="#${target.id}"]`).setAttribute('aria-current', 'true');
-  }
-}, { rootMargin: '-50% 0px' });
-document.querySelectorAll('section').forEach(section => seen.observe(section));
+
+// One square per day, oldest first. The levels in the HTML are the fallback, like the builds above.
+const graph = document.querySelector('.graph');
+const draw = levels => graph.replaceChildren(...levels.map(level => {
+  const day = document.createElement('i');
+  day.dataset.level = level;
+  return day;
+}));
+draw([...graph.dataset.levels]);
+fetch('https://github-contributions-api.jogruber.de/v4/ChoiceZero?y=last')
+  .then(res => res.json())
+  .then(({ total, contributions }) => {
+    draw(contributions.map(day => day.level));
+    document.querySelector('.activity b').textContent = total.lastYear;
+  })
+  .catch(() => {});
 </script>
 </body>
 </html>

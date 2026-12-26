@@ -10,7 +10,7 @@ Plain HTML and CSS with no build step. Run it with:
 python3 -m http.server 8000
 ```
 
-To add a project, edit `index.html`. The "Latest builds" rows show the newest GitHub release of the repo named in `data-repo`; the version and date in the HTML are the fallback when the API can't be reached.
+To add a project, edit `index.html`. The "Latest builds" cards show the newest GitHub release of the repo named in `data-repo`; the version and date in the HTML are the fallback when the API can't be reached. The contribution graph works the same way, with data from [github-contributions-api](https://github.com/grubersjoe/github-contributions-api) and a fallback in `data-levels`.
 
 Inter is licensed under the [SIL Open Font License](assets/fonts/inter-LICENSE.txt).
 
