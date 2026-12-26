@@ -1,0 +1,4 @@
+<!-- Material Icons "access_time_filled" (Apache 2.0), from Flutter's MaterialIcons font -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -64 640 640">
+  <path fill="#FF9F0A" transform="matrix(1 0 0 -1 0 512)" d="M256 469C138 469 43 374 43 256C43 138 138 43 256 43C374 43 469 138 469 256C469 374 374 469 256 469ZM326 156 235 247V363H277V265L356 186L326 156Z"/>
+</svg>
