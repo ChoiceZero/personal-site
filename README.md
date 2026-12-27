@@ -4,6 +4,8 @@
 
 The portfolio of Unax Martinez ([ChoiceZero](https://github.com/ChoiceZero)): projects, latest builds and contact links.
 
+Live at <https://choicezero.github.io/personal-site/>.
+
 It is plain HTML, CSS and a little JavaScript, with no dependencies to install and no build step.
 
 ## Run it
