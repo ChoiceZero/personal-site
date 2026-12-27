@@ -2,15 +2,43 @@
 
 # Personal site
 
-Portfolio of Unax Martinez ([ChoiceZero](https://github.com/ChoiceZero)): projects, latest builds and contact links.
+The portfolio of Unax Martinez ([ChoiceZero](https://github.com/ChoiceZero)): projects, latest builds and contact links.
 
-Plain HTML and CSS with no build step. Run it with:
+It is plain HTML, CSS and a little JavaScript, with no dependencies to install and no build step.
+
+## Run it
 
 ```bash
 python3 -m http.server 8000
 ```
 
-To add a project, edit `index.html`. The "Latest builds" cards show the newest GitHub release of the repo named in `data-repo`; the version and date in the HTML are the fallback when the API can't be reached. The contribution graph works the same way, with data from [github-contributions-api](https://github.com/grubersjoe/github-contributions-api) and a fallback in `data-levels`.
+Then open <http://localhost:8000>.
+
+## Files
+
+| Path | Contents |
+| --- | --- |
+| `index.html` | All the content and the script |
+| `style.css` | All the styles |
+| `assets/` | Photo, app icons, screenshots and the Inter font |
+
+## Edit it
+
+Everything lives in `index.html`.
+
+- **Add a project:** add an item to one of the lists under "Stuff I built": the featured cards, the grid, or "Show more".
+- **Add a build:** add an item to "Latest builds" with `data-repo` set to the name of a ChoiceZero repository.
+
+## Live data
+
+| What | Source | Fallback in the HTML |
+| --- | --- | --- |
+| Version and date of each build | GitHub releases API | The text and `datetime` of each card |
+| Contribution graph and total | [github-contributions-api](https://github.com/grubersjoe/github-contributions-api) | `data-levels` and the number next to the graph |
+
+The GitHub API allows 60 unauthenticated requests per hour per IP address, and each visit uses one per build card. Past that limit, the cards show the fallback.
+
+## Credits
 
 Inter is licensed under the [SIL Open Font License](assets/fonts/inter-LICENSE.txt).
 
