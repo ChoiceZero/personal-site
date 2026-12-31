@@ -28,7 +28,7 @@ Then open <http://localhost:8000>.
 
 Everything lives in `index.html`.
 
-- **Add a project:** add an item to one of the lists under "Stuff I built": the featured cards, the grid, or "Show more".
+- **Add a project:** add an item to one of the lists under "Stuff I built": the featured cards, the list below them, or "Show more".
 - **Add a build:** add an item to "Latest builds" with `data-repo` set to the name of a ChoiceZero repository.
 
 ## Live data
