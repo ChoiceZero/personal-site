@@ -38,17 +38,17 @@
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span class="chips"><code>Flutter</code> <code>Kotlin</code> <code>Python</code> <code>JavaScript</code> <code>TypeScript</code> <code>C++</code></span></li>
     </ul>
     <a class="activity" href="https://github.com/ChoiceZero">
-      <span class="graph" aria-hidden="true" data-levels="00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001100100000001000000100001000001021001101110010100111121000100111111110000010000000001001000000000000000000000000000000000001000000000000000000014422024331431121101210232224344022"></span>
-      <span><b>610</b> contributions on GitHub in the last year</span>
+      <span class="graph" aria-hidden="true" data-levels="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110010000000100000010000100000101100110111001010011111100010011111111000001000000000100100000000000000000000000000000000000100000000000000000001221101211121111110111011111212211234241"></span>
+      <span><b>945</b> contributions on GitHub in the last year</span>
     </a>
   </section>
 
   <section id="builds">
     <h2>Latest builds</h2>
     <ul class="builds">
-      <li data-repo="lwnchr"><a href="https://github.com/ChoiceZero/lwnchr/releases"><span class="tile"><img src="assets/icons/lwnchr.svg" alt=""></span><b>lwnchr</b><code>nightly</code><time datetime="2026-12-27T10:26:43Z">Dec 27, 2026</time></a></li>
-      <li data-repo="linkboard"><a href="https://github.com/ChoiceZero/linkboard/releases"><span class="tile"><img src="assets/icons/linkboard.svg" alt=""></span><b>Linkboard</b><code>0.0.1-beta.2</code><time datetime="2026-12-26T22:58:33Z">Dec 26, 2026</time></a></li>
-      <li data-repo="finish-app-claude-skill"><a href="https://github.com/ChoiceZero/finish-app-claude-skill/releases"><span class="tile"><img src="assets/icons/finish-app.svg" alt=""></span><b>finish-app</b><code>1.1.0-beta.1</code><time datetime="2026-12-23T18:40:29Z">Dec 23, 2026</time></a></li>
+      <li data-repo="lwnchr"><a href="https://github.com/ChoiceZero/lwnchr/releases"><span class="tile"><img src="assets/icons/lwnchr.svg" alt=""></span><b>lwnchr</b><code>nightly</code><time datetime="2026-12-29T11:10:52Z">Dec 29, 2026</time></a></li>
+      <li data-repo="linkboard"><a href="https://github.com/ChoiceZero/linkboard/releases"><span class="tile"><img src="assets/icons/linkboard.svg" alt=""></span><b>Linkboard</b><code>0.0.1</code><time datetime="2026-12-28T19:57:22Z">Dec 28, 2026</time></a></li>
+      <li data-repo="ZeroSkillStack"><a href="https://github.com/ChoiceZero/ZeroSkillStack/releases"><span class="tile"><img src="assets/icons/finish-app.svg" alt=""></span><b>finish-app</b><code>1.1.0-beta.1</code><time datetime="2026-12-23T18:40:29Z">Dec 23, 2026</time></a></li>
       <li data-repo="disk-visualizer"><a href="https://github.com/ChoiceZero/disk-visualizer/releases"><span class="tile"><img src="assets/icons/disk-visualizer.svg" alt=""></span><b>Disk Visualizer</b><code>v0.0.4</code><time datetime="2026-12-23T18:02:52Z">Dec 23, 2026</time></a></li>
       <li data-repo="quicktasktic"><a href="https://github.com/ChoiceZero/quicktasktic/releases"><span class="tile"><img src="assets/icons/quicktasktic.svg" alt=""></span><b>Quicktasktic</b><code>v1.0.0</code><time datetime="2026-12-22T19:22:35Z">Dec 22, 2026</time></a></li>
       <li data-repo="nfc-toolkit"><a href="https://github.com/ChoiceZero/nfc-toolkit/releases"><span class="tile"><img src="assets/icons/nfc-toolkit.svg" alt=""></span><b>NFC Toolkit</b><code>v0.0.2</code><time datetime="2026-12-18T17:51:00Z">Dec 18, 2026</time></a></li>
@@ -89,7 +89,7 @@
     <details>
       <summary>Show more</summary>
       <ul class="group list">
-        <li><a href="https://github.com/ChoiceZero/finish-app-claude-skill"><span class="thumb"><img src="assets/icons/finish-app.svg" alt="" loading="lazy"></span><span><b>finish-app</b><span>Claude Code skill that adds what a working app still lacks</span><code>Python</code></span></a></li>
+        <li><a href="https://github.com/ChoiceZero/ZeroSkillStack"><span class="thumb"><img src="assets/icons/finish-app.svg" alt="" loading="lazy"></span><span><b>finish-app</b><span>Claude Code skill that adds what a working app still lacks</span><code>Python</code></span></a></li>
         <li><a href="https://github.com/ChoiceZero/mtz-applier"><span class="thumb">MTZ</span><span><b>MTZ Applier</b><span>Applies HyperOS and MIUI theme files</span><code>Kotlin</code></span></a></li>
         <li><a href="https://github.com/ChoiceZero/Negutegia-tekno"><span class="thumb">Mega 2560</span><span><b>Negutegia</b><span>Greenhouse controller firmware for an Arduino Mega</span><code>C++</code></span></a></li>
         <li><a href="https://github.com/ChoiceZero/WebGroups"><span class="thumb">WWW</span><span><b>WebGroups</b><span>Bookmark manager that keeps sites in groups</span><code>Python</code></span></a></li>
@@ -121,8 +121,10 @@
 const list = document.querySelector('.builds');
 const when = row => row.querySelector('time').dateTime;
 Promise.allSettled([...list.children].map(async row => {
-  const res = await fetch(`https://api.github.com/repos/ChoiceZero/${row.dataset.repo}/releases?per_page=1`);
-  const [release] = res.ok ? await res.json() : [];
+  const res = await fetch(`https://api.github.com/repos/ChoiceZero/${row.dataset.repo}/releases`);
+  const releases = res.ok ? await res.json() : [];
+  // GitHub orders by commit date, so an older commit published later is not first.
+  const [release] = releases.sort((a, b) => b.published_at.localeCompare(a.published_at));
   if (!release) return;
   row.querySelector('code').textContent = release.tag_name;
   const time = row.querySelector('time');
